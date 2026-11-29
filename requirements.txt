@@ -1,17 +1,39 @@
-torch
-transformers>=4.50
-accelerate
-diffusers
-peft
-torchvision
-bitsandbytes
-pillow
-pandas
-numpy
-pyyaml
-tqdm
-kagglehub
-scipy
-matplotlib
-pycocoevalcap
-gradio
+# Dépendances du projet 7 — petits VLM pour légender ou évaluer des images
+#
+# Environnement de référence : Google Colab / Kaggle, Python 3.10 ou plus récent
+# (le code utilise les annotations `float | None`), GPU T4 (16 Go, budget 12 Go).
+#
+# Installation :  pip install -r requirements.txt
+#
+# Les versions sont encadrées plutôt que figées : Colab préinstalle une partie
+# de ces paquets (torch, torchvision), et forcer une version exacte casse
+# l'image système. Les bornes basses sont les versions minimales utilisées
+# pendant le projet ; les bornes hautes évitent les ruptures d'API connues.
+
+# --- modèles et quantification
+torch>=2.1
+torchvision>=0.16
+transformers>=4.50,<5        # AutoModelForImageTextToText (Qwen2.5-VL, SmolVLM)
+accelerate>=1.0
+bitsandbytes>=0.44           # quantification 8 bits et 4 bits (NF4)
+safetensors>=0.4             # lecture des poids LoRA (notebook 06)
+
+# --- LoRA (option A)
+diffusers>=0.31
+peft>=0.13                   # attention : retirer torchao sur Colab (voir notebooks)
+
+# --- évaluation
+pycocoevalcap>=1.2           # BLEU-4, ROUGE-L, CIDEr
+scipy>=1.11                  # Wilcoxon, corrélations
+
+# --- données et figures
+kagglehub>=0.3               # téléchargement de Flickr8k
+pillow>=10.0
+pandas>=2.0
+numpy>=1.26,<3
+matplotlib>=3.8
+pyyaml>=6.0
+tqdm>=4.66
+
+# --- démonstration
+gradio>=4.44
