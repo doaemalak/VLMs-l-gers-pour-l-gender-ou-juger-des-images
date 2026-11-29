@@ -2,6 +2,11 @@
 data/raw/
 data/images/
 data/subset/
+# Exception : la LISTE des 500 images tirées (noms + légendes) pèse quelques dizaines
+# de Ko et doit être versionnée, sinon on ne sait plus quel jeu exact a été évalué.
+# Les images elles-mêmes restent exclues (data/raw/, data/images/).
+!data/subset/
+!data/subset/subset.csv
 *.zip
 *.tar
 *.tar.gz
