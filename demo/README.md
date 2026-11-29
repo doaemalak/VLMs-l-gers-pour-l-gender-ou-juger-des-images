@@ -16,4 +16,24 @@ Les LoRA sont lues dans `results/lora/` (Google Drive).
 python demo/app.py --share
 ```
 
-Ajouter ici une **courte vidéo** de démonstration (`demo/video_demo.mp4`, quelques Mo au maximum).
+## Vidéo de démonstration
+
+Le sujet demande une « courte vidéo ». `video_demo.mp4` est à enregistrer en suivant
+[`scenario_video_demo.md`](scenario_video_demo.md) : découpage seconde par seconde,
+préparation pour éviter les temps de chargement, et commande `ffmpeg` de compression.
+
+| Élément | État |
+|---|---|
+| `app.py` (2 onglets, choix de la quantification) | prêt |
+| `scenario_video_demo.md` (scénario de tournage) | prêt |
+| `video_demo.mp4` (30 à 60 s, < 10 Mo) | à enregistrer |
+
+En attendant la vidéo, les résultats visuels sont dans
+`results/lora/grille_generation.png` et `results/memoire_score.png`.
+
+## Limite à rappeler pendant la démonstration
+
+Le filtre de sécurité de Stable Diffusion est désactivé (il remplace parfois une image
+par un carré noir, ce qui fausserait les scores). L'application accepte donc n'importe
+quelle phrase : elle doit rester une démonstration en classe, pas un service ouvert.
+Voir `docs/ETHIQUE.md`, section 4.
