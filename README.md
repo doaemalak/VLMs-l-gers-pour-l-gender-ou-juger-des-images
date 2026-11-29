@@ -14,26 +14,32 @@ avec **12 Go de VRAM au maximum**.
 
 ## Équipe
 
-| Membre | Rôle principal |
-|---|---|
-| À compléter | Données |
-| À compléter | Modèles et quantification |
-| À compléter | Évaluation |
-| À compléter | Démo et rapport |
+Chaque membre remplit sa ligne et signe ses commits en référence à l'issue
+correspondante (voir `docs/ISSUES_A_CREER.md`) : c'est ce qui rend la contribution
+visible pour le jury.
+
+| Membre | Rôle principal | Étapes | Fichiers / notebooks |
+|---|---|---|---|
+| À compléter | Données | 3 | `data/download.py`, `data/DATASHEET.md`, notebook 01 |
+| À compléter | Modèles et quantification | 4-5 | `src/models.py`, `configs/vlm*.yaml`, notebooks 02-03 |
+| À compléter | Évaluation | 6 | `src/metrics.py`, `src/run_captions.py`, notebook 04 |
+| À compléter | LoRA (option A) | 7-9 | `src/lora_data.py`, `src/train_lora.py`, `src/eval_lora.py`, notebook 06 |
+| À compléter | Démo, rapport et soutenance | 10-11 | `demo/app.py`, `report/`, `docs/` |
 
 ## Organisation du dépôt
 
-```
-README.md      Présentation, installation, lancement, résultats
-notebooks/     01_donnees, 02_baseline, 03_modeles, 04_evaluation, 05_demo, 06_lora
-src/           Code réutilisable (données, modèles, légendes, mesures, LoRA)
-configs/       Paramètres des expériences (YAML)
-data/          Script de téléchargement et fiche des données (pas d'images)
-results/       Figures, tableaux et exemples générés
-demo/          Application de démonstration et courte vidéo
-report/        Rapport final (6 à 8 pages)
-docs/          Analyse des besoins, licences, fiche du modèle, réflexion éthique
-```
+| Élément | Contenu |
+|---|---|
+| `README.md` | Présentation, installation, lancement, résultats |
+| `LICENSE` | Licence du code (MIT) et renvoi vers les licences des modèles |
+| `notebooks/` | `01_donnees`, `02_baseline`, `03_modeles`, `04_evaluation`, `05_demo`, `06_lora` |
+| `src/` | Code réutilisable (données, modèles, légendes, mesures, LoRA) |
+| `configs/` | Paramètres des expériences (YAML) |
+| `data/` | Script de téléchargement et fiche des données (pas d'images) |
+| `results/` | Figures, tableau comparatif, exemples générés (voir `results/README.md`) |
+| `demo/` | Application de démonstration, scénario de la vidéo, courte vidéo |
+| `report/` | Rapport final de 6 à 8 pages (Markdown + PDF) |
+| `docs/` | Analyse des besoins, guide, licences, fiche du modèle, éthique, soutenance |
 
 ## Installation
 
@@ -116,12 +122,26 @@ correction de Bonferroni : les autres sont des tendances.
 
 ![Grille de génération](results/lora/grille_generation.png)
 
-> Les figures sont produites dans Google Drive par les notebooks ; les copier dans
-> `results/` pour qu'elles s'affichent ici.
+> Les figures sont versionnées dans `results/`. Les légendes image par image et les
+> LoRA restent sur Google Drive (`projet7_results`) : voir `results/README.md` pour la
+> liste exacte et les commandes qui les régénèrent.
+
+## Rapport, soutenance et suivi du travail
+
+| Document | Contenu |
+|---|---|
+| [`report/rapport_projet7.pdf`](report/rapport_projet7.pdf) | Rapport final, 7 pages (source : `report/rapport_projet7.md`) |
+| [`docs/SOUTENANCE.md`](docs/SOUTENANCE.md) | Plan de soutenance minute par minute, questions probables du jury |
+| [`docs/guide_explicatif.pdf`](docs/guide_explicatif.pdf) | Explication de chaque notebook et de chaque choix |
+| [`docs/ISSUES_A_CREER.md`](docs/ISSUES_A_CREER.md) | Les 16 issues du projet, avec le script qui les crée |
+| [`demo/scenario_video_demo.md`](demo/scenario_video_demo.md) | Scénario de la vidéo de démonstration |
+| [`results/README.md`](results/README.md) | Ce qui est versionné, ce qui reste sur Drive, comment tout régénérer |
+| [`docs/ETHIQUE.md`](docs/ETHIQUE.md) | Réflexion éthique (7 sections) |
 
 ## Règles de travail
 
 - Ne pas déposer de gros fichiers de données ou de modèles dans Git.
 - Faire des commits réguliers avec des messages précis.
-- Utiliser des issues pour répartir les tâches.
-- Chaque membre contribue de manière visible.
+- Utiliser des issues pour répartir les tâches : les 16 issues du projet sont décrites
+  dans `docs/ISSUES_A_CREER.md` et chaque commit doit en référencer une.
+- Chaque membre contribue de manière visible : remplir le tableau « Équipe » ci-dessus.
