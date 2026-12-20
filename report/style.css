@@ -1,54 +1,113 @@
 @page {
   size: A4;
-  margin: 18mm 17mm 16mm 17mm;
-  @bottom-center { content: counter(page) " / " counter(pages); font-size: 8pt; color: #666; }
+  margin: 16mm 16mm 14mm 16mm;
+  @bottom-center {
+    content: "Projet 7 — Petits modèles vision-langage  ·  " counter(page) " / " counter(pages);
+    font-size: 7.6pt; color: #8a949e;
+  }
 }
 
-html { font-size: 10.2pt; }
+html { font-size: 9.7pt; }
 
 body {
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  line-height: 1.38;
-  color: #111;
+  line-height: 1.42;
+  color: #1b1f23;
   text-align: justify;
   hyphens: auto;
+  margin: 0;
 }
 
-header#title-block-header { margin-bottom: 10mm; border-bottom: 1.5pt solid #222; padding-bottom: 4mm; }
+p { margin: 0 0 2.2mm 0; orphans: 2; widows: 2; }
+strong { color: #000; }
+code { font-size: 8.6pt; background: #eef1f4; padding: 0 0.8mm; border-radius: 2px; }
 
-h1.title { font-size: 17pt; line-height: 1.2; margin: 0 0 2mm 0; text-align: left; }
-p.subtitle { font-size: 10.5pt; color: #444; margin: 0 0 3mm 0; text-align: left; font-style: italic; }
-p.author, p.date { font-size: 9pt; color: #444; margin: 0; text-align: left; }
+/* -------- page de garde */
+.cover {
+  page-break-after: always;
+  text-align: center;
+  padding-top: 42mm;
+}
+.cover h1 {
+  font-size: 20pt; line-height: 1.25; color: #0b3d6b;
+  border: none; margin: 0 0 7mm 0; padding: 0; break-before: avoid;
+}
+.cover h3 { font-size: 12pt; font-weight: 600; color: #2b3a48; margin: 0 0 2mm 0; }
+.cover h4 { font-size: 10.5pt; font-weight: 500; color: #5a6672; font-style: italic; margin: 0 0 14mm 0; }
+.cover p { font-size: 9.8pt; text-align: center; margin: 0 0 1.2mm 0; line-height: 1.45; }
+.cover code { font-size: 8.8pt; background: none; color: #0b3d6b; }
+.cover > p:last-child { margin-top: 12mm; font-size: 9pt; color: #5a6672; }
 
-h1 {
-  font-size: 12.5pt;
-  color: #0b3d6b;
-  margin: 6mm 0 2mm 0;
-  padding-bottom: 1mm;
-  border-bottom: 0.6pt solid #ccc;
+.abstract {
   text-align: left;
-  page-break-after: avoid;
+  background: #f2f6fa;
+  border-left: 2.5pt solid #0b3d6b;
+  padding: 4mm 5mm;
+  margin: 0 0 8mm 0;
+  font-size: 9.4pt;
+  line-height: 1.5;
 }
+.abstract p { margin: 0; }
 
-h2 { font-size: 10.8pt; color: #0b3d6b; margin: 4mm 0 1.5mm 0; text-align: left; page-break-after: avoid; }
+/* -------- sections */
+h1 {
+  page-break-before: always;
+  break-before: page;
+  break-after: avoid;
+  font-size: 14pt;
+  color: #0b3d6b;
+  border-bottom: 1.4pt solid #0b3d6b;
+  padding-bottom: 1.8mm;
+  margin: 0 0 3.5mm 0;
+  text-align: left;
+  line-height: 1.25;
+}
+h1.flow { page-break-before: auto; break-before: auto; }
 
-p { margin: 0 0 2mm 0; orphans: 2; widows: 2; }
+h2 {
+  break-after: avoid;
+  font-size: 11.2pt;
+  color: #0b3d6b;
+  margin: 4mm 0 1.8mm 0;
+  text-align: left;
+}
+h2:first-child { margin-top: 0; }
 
+ul, ol { margin: 0 0 3mm 0; padding-left: 6mm; }
+li { margin-bottom: 1.2mm; }
+
+/* -------- tableaux */
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 8.6pt;
-  margin: 2mm 0 3mm 0;
-  page-break-inside: avoid;
+  font-size: 8.7pt;
+  margin: 2mm 0 1.5mm 0;
+  break-inside: avoid;
 }
-th { background: #eef2f6; text-align: left; }
-th, td { border: 0.5pt solid #bbb; padding: 1.1mm 1.6mm; vertical-align: top; text-align: left; }
-td { text-align: left; }
-tr:nth-child(even) td { background: #fafbfc; }
+caption {
+  caption-side: bottom;
+  font-size: 8.2pt;
+  color: #5a6672;
+  padding-top: 2mm;
+  text-align: left;
+  font-style: italic;
+}
+th { background: #0b3d6b; color: #fff; font-weight: 600; text-align: left; }
+th, td { border: 0.5pt solid #c3ccd4; padding: 1.5mm 2mm; vertical-align: top; }
+tr:nth-child(even) td { background: #f5f8fa; }
 
-figure { margin: 3mm 0 4mm 0; page-break-inside: avoid; text-align: center; }
+/* -------- figures */
+figure {
+  margin: 3.5mm 0 3.5mm 0;
+  break-inside: avoid;
+  text-align: center;
+}
 figure img { max-width: 100%; }
-figcaption { font-size: 8.4pt; color: #444; margin-top: 1.5mm; text-align: center; font-style: italic; }
-
-strong { color: #000; }
-code { font-size: 8.8pt; background: #f2f2f2; padding: 0 0.6mm; }
+figcaption {
+  font-size: 8.3pt;
+  color: #4a5560;
+  margin-top: 2mm;
+  text-align: center;
+  line-height: 1.4;
+}
+figcaption strong { color: #0b3d6b; }
