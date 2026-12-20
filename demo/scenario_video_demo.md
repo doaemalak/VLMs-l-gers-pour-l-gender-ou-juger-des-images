@@ -15,6 +15,35 @@ lancer Colab et à suivre les prises de vue.
    personne, une photo de chien seule) pour le glisser-déposer.
 5. Résolution 1080p, curseur visible, pas de barre d'onglets personnels à l'écran.
 
+## Variante sans accès au Drive (LoRA indisponibles)
+
+Les 3 LoRA sont sur le Drive de l'auteur des runs. Sans eux, toute la démonstration
+reste faisable **sauf** le choix de la LoRA dans l'onglet 2 (« Sans LoRA » marche :
+il ne charge aucun fichier du Drive). Aucun Kaggle n'est nécessaire.
+
+Dans une cellule Colab (GPU T4) :
+
+```python
+!git clone https://github.com/doaemalak/VLMs-l-gers-pour-l-gender-ou-juger-des-images.git
+%cd VLMs-l-gers-pour-l-gender-ou-juger-des-images
+!pip install -q -r requirements.txt
+!pip uninstall -y -q torchao      # préinstallé sur Colab, incompatible avec peft
+!python demo/app.py --share
+```
+
+Découpage à tourner alors (45 s) :
+
+| Temps | Écran | Action |
+|---|---|---|
+| 0–4 s | Onglet « Légende ou score » | « Projet 7 : deux petits VLM, trois précisions, 12 Go maximum. » |
+| 4–18 s | Charger une photo, garder **VLM 2 / 4 bits / Légende**, cliquer *Lancer* | La légende s'affiche ; lire la ligne d'informations (temps, mémoire) |
+| 18–28 s | Même image, **VLM 1 / Précision normale**, cliquer | Comparer la mémoire affichée avec celle du 4 bits |
+| 28–34 s | Mode **Score**, cliquer | Le modèle répond par une note (option B) |
+| 34–46 s | Onglet 2, **Sans LoRA**, graine 0, cliquer *Générer* | L'image apparaît |
+| 46–50 s | (option) `results/lora/grille_generation.png` | « La comparaison des 3 LoRA est dans la grille. » |
+
+À ne pas filmer : le code Colab, les onglets du navigateur, les logs qui défilent.
+
 ## Découpage (60 s)
 
 | Temps | Écran | Ce qu'on voit / ce qu'on dit |
