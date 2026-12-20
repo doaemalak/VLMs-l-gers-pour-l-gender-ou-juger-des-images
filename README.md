@@ -14,15 +14,7 @@ avec **12 Go de VRAM au maximum**.
 
 ## Équipe
 
-| Membre | Rôle principal | Étapes | Fichiers / notebooks |
-|---|---|---|---|
-| Doae Malak Moumen | Données, modèles et quantification | 3-5 | `data/download.py`, `data/DATASHEET.md`, `src/models.py`, `configs/vlm*.yaml`, notebooks 01-03 |
-| Younes El Bachiri | Évaluation et LoRA (option A) | 6-9 | `src/metrics.py`, `src/run_captions.py`, `src/lora_data.py`, `src/train_lora.py`, `src/eval_lora.py`, notebooks 04 et 06 |
-| Mohammed Fifani | Démo, rapport et soutenance | 10-11 | `demo/app.py`, `report/`, `docs/`, `LICENSE`, README |
-
-Répartition indicative, établie d'après les commits et les livrables du dépôt : à corriger
-en une ligne si elle ne correspond pas aux rôles réels. Chaque commit référence l'issue
-correspondante — c'est ce qui rend la contribution visible pour le jury.
+**Doae Malak Moumen · Younes El Bachiri · Mohammed Fifani**
 
 ## Organisation du dépôt
 
@@ -141,4 +133,4 @@ correction de Bonferroni : les autres sont des tendances.
 - Ne pas déposer de gros fichiers de données ou de modèles dans Git.
 - Faire des commits réguliers avec des messages précis.
 - Utiliser des issues pour répartir les tâches et référencer l'issue dans le commit.
-- Chaque membre contribue de manière visible : voir le tableau « Équipe » ci-dessus.
+- Chaque membre contribue de manière visible : voir la section « Équipe » ci-dessus.

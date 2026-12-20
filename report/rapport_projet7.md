@@ -5,9 +5,7 @@
 
 #### Option A : des légendes de VLM pour entraîner une LoRA
 
-**Doae Malak Moumen** — données, modèles et quantification  
-**Younes El Bachiri** — évaluation et LoRA  
-**Mohammed Fifani** — démonstration, rapport et soutenance
+**Doae Malak Moumen · Younes El Bachiri · Mohammed Fifani**
 
 Novembre 2026 · Google Colab (GPU T4) · budget de 12 Go de VRAM
 
