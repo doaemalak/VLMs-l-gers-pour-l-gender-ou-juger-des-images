@@ -26,10 +26,21 @@ préparation pour éviter les temps de chargement, et commande `ffmpeg` de compr
 |---|---|
 | `app.py` (2 onglets, choix de la quantification) | prêt |
 | `scenario_video_demo.md` (scénario de tournage) | prêt |
-| `video_demo.mp4` (30 à 60 s, < 10 Mo) | à enregistrer |
+| `video_demo.mp4` (28 s, 1280 px, sans son, 0,5 Mo) | versionnée |
 
-En attendant la vidéo, les résultats visuels sont dans
-`results/lora/grille_generation.png` et `results/memoire_score.png`.
+**Contenu de la vidéo** (enregistrement réel sur Colab, GPU T4) :
+
+| Temps | Ce qu'on voit |
+|---|---|
+| 0–3 s | Photo chargée, VLM 2 / 4 bits / Légende : lancement |
+| 3–6 s | Légende produite et ligne d'informations (mémoire GPU max 2,68 Go) |
+| 6–12 s | Même image avec le VLM 1 / 4 bits : autre légende, mémoire 4,42 Go |
+| 12–15 s | Mode Score : le modèle répond « 7 » |
+| 15–21 s | Onglet génération, phrase et LoRA « Sans LoRA » : lancement |
+| 21–28 s | Image générée, puis plein écran |
+
+La vidéo ne montre volontairement que la condition « Sans LoRA » de l'onglet 2 : la comparaison des trois LoRA est dans `results/lora/grille_generation.png` et dans le rapport. La démonstration demandée par le sujet (charger une image, obtenir une légende ou un score, avec choix du niveau de quantification) est couverte par l'onglet 1.
+
 
 ## Limite à rappeler pendant la démonstration
 
