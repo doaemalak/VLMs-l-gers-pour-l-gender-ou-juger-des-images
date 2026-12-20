@@ -1,7 +1,7 @@
 ---
 title: "Petits modèles vision-langage pour légender ou évaluer automatiquement des images"
 subtitle: "Projet 7 — IA générative visuelle — Option A : des légendes de VLM pour entraîner une LoRA"
-author: "Équipe projet 7"
+author: "Doae Malak Moumen, Younes El Bachiri et Mohammed Fifani"
 date: "Novembre 2026"
 lang: fr
 ---

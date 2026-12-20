@@ -14,17 +14,16 @@ avec **12 Go de VRAM au maximum**.
 
 ## Équipe
 
-Chaque membre remplit sa ligne et signe ses commits en référence à l'issue
-correspondante (voir `docs/ISSUES_A_CREER.md`) : c'est ce qui rend la contribution
-visible pour le jury.
-
 | Membre | Rôle principal | Étapes | Fichiers / notebooks |
 |---|---|---|---|
-| À compléter | Données | 3 | `data/download.py`, `data/DATASHEET.md`, notebook 01 |
-| À compléter | Modèles et quantification | 4-5 | `src/models.py`, `configs/vlm*.yaml`, notebooks 02-03 |
-| À compléter | Évaluation | 6 | `src/metrics.py`, `src/run_captions.py`, notebook 04 |
-| À compléter | LoRA (option A) | 7-9 | `src/lora_data.py`, `src/train_lora.py`, `src/eval_lora.py`, notebook 06 |
-| À compléter | Démo, rapport et soutenance | 10-11 | `demo/app.py`, `report/`, `docs/` |
+| Doae Malak Moumen | Données, modèles et quantification | 3-5 | `data/download.py`, `data/DATASHEET.md`, `src/models.py`, `configs/vlm*.yaml`, notebooks 01-03 |
+| Younes El Bachiri | Évaluation et LoRA (option A) | 6-9 | `src/metrics.py`, `src/run_captions.py`, `src/lora_data.py`, `src/train_lora.py`, `src/eval_lora.py`, notebooks 04 et 06 |
+| Mohammed Fifani | Démo, rapport et soutenance | 10-11 | `demo/app.py`, `report/`, `docs/`, `LICENSE`, README |
+
+Répartition indicative, établie d'après les commits et les livrables du dépôt : à corriger
+en une ligne si elle ne correspond pas aux rôles réels. Chaque commit référence l'issue
+correspondante (`docs/ISSUES_A_CREER.md`) — c'est ce qui rend la contribution visible
+pour le jury.
 
 ## Organisation du dépôt
 
@@ -144,4 +143,4 @@ correction de Bonferroni : les autres sont des tendances.
 - Faire des commits réguliers avec des messages précis.
 - Utiliser des issues pour répartir les tâches : les 16 issues du projet sont décrites
   dans `docs/ISSUES_A_CREER.md` et chaque commit doit en référencer une.
-- Chaque membre contribue de manière visible : remplir le tableau « Équipe » ci-dessus.
+- Chaque membre contribue de manière visible : voir le tableau « Équipe » ci-dessus.
