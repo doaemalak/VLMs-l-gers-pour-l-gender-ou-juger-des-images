@@ -29,6 +29,7 @@ avec **12 Go de VRAM au maximum**.
 | `results/` | Figures, tableau comparatif, exemples générés |
 | `demo/` | Application de démonstration et courte vidéo (`video_demo.mp4`) |
 | `report/` | Rapport final de 6 à 8 pages (Markdown + PDF) |
+| `soutenance/` | Présentation 3D de la soutenance (HTML) |
 | `docs/` | Analyse des besoins, guide explicatif, licences, fiche du modèle, éthique |
 
 ## Installation
@@ -120,7 +121,8 @@ correction de Bonferroni : les autres sont des tendances.
 
 | Document | Contenu |
 |---|---|
-| [`report/rapport_projet7.pdf`](report/rapport_projet7.pdf) | Rapport final, 8 pages (source : `report/rapport_projet7.md`, figures : `report/figures.py`) |
+| [`report/rapport_projet7.pdf`](report/rapport_projet7.pdf) | Rapport final, 8 pages (source : `report/rapport_projet7.md`, figures : `report/figures.py`, PDF : `report/generer_pdf.py`) |
+| [`soutenance/presentation_3d.html`](soutenance/presentation_3d.html) | Présentation 3D, 12 diapositives : télécharger le fichier, puis l'ouvrir dans un navigateur |
 | [`demo/video_demo.mp4`](demo/video_demo.mp4) | Vidéo de démonstration (28 s) : légende en 4 bits, mode Score, génération sans LoRA |
 | [`docs/guide_explicatif.pdf`](docs/guide_explicatif.pdf) | Explication de chaque notebook et de chaque choix |
 | [`docs/analyse_des_besoins.pdf`](docs/analyse_des_besoins.pdf) | Analyse des besoins |

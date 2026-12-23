@@ -1,28 +1,58 @@
 ::: cover
-# Petits modèles vision-langage pour légender ou évaluer automatiquement des images
+![](figures/logo_emsi.png){.logo}
 
-### Projet 7 — IA générative visuelle
+::: cadre
+**Cycle Ingénieur — 5^ème^ Année**
 
-#### Option A : des légendes de VLM pour entraîner une LoRA
+**Filière : IA & Data**
+:::
 
-**Doae Malak Moumen · Younes El Bachiri · Mohammed Fifani**
+::: genre
+Rapport de projet
+:::
 
-Novembre 2026 · Google Colab (GPU T4) · budget de 12 Go de VRAM
+::: theme
+**Sous le thème**
 
-`github.com/doaemalak/VLMs-l-gers-pour-l-gender-ou-juger-des-images`
+::: titre
+Petits modèles vision-langage pour légender ou évaluer automatiquement des images
+:::
 
-::: abstract
-**En une phrase.** Deux petits modèles vision-langage (Qwen2.5-VL-3B et SmolVLM) sont
+Deux petits VLM comparés en précision normale, 8 bits et 4 bits, puis des légendes de VLM pour entraîner une LoRA de Stable Diffusion (option A)
+:::
+
+::: module
+Projet 7 — IA générative visuelle
+:::
+
+::: equipe
+**Réalisé par :** Doae Malak Moumen, Younes El Bachiri et Mohammed Fifani
+
+**Encadré par :** Pr. Mohammed El Hassouni
+
+**Date :** Décembre 2026
+
+**Code :** <https://github.com/doaemalak/VLMs-l-gers-pour-l-gender-ou-juger-des-images>
+:::
+
+::: annee
+Année Universitaire 2026 – 2027
+:::
+:::
+
+# Sommaire
+
+::: sommaire
+:::
+
+# Résumé {.flow}
+
+Deux petits modèles vision-langage (Qwen2.5-VL-3B et SmolVLM) sont
 comparés en précision normale, 8 bits et 4 bits sur 500 images Flickr8k ; leurs légendes
 servent ensuite à entraîner une LoRA de Stable Diffusion 1.5, comparée à des légendes
 humaines. Toutes les configurations tiennent sous 12 Go ; SmolVLM en 4 bits offre le
 meilleur compromis (2,68 Go, CIDEr 0,917) ; les légendes produites par le VLM entraînent
 une LoRA utile (+1,65 à +2,42 points de ressemblance aux vraies photos).
-:::
-
-**Sommaire** — 1. Introduction et problématique · 2. Notions mobilisées · 3. Données ·
-4. Méthode · 5. Résultats · 6. Limites et réflexion éthique · 7. Conclusion
-:::
 
 # 1. Introduction et problématique
 
@@ -68,7 +98,7 @@ suivie d'un calcul : le gain de vitesse n'est pas garanti a priori.
 ![**Figure 1** — La quantification porte sur le seul modèle de langage : l'encodeur
 d'images reste en float16 (la multiplication 8 bits y échouait sur le T4). En bas, la
 conséquence attendue sur la mémoire : 2 octets par poids en 16 bits, 1 en 8 bits, 0,5 en
-4 bits.](figures/fig_quantification.png){width=93%}
+4 bits.](figures/fig_quantification.png){width=80%}
 
 **LoRA (Low-Rank Adaptation).** On n'entraîne pas le modèle de génération complet : on
 ajoute à ses couches d'attention de petites matrices de rang faible, seules entraînées.
@@ -119,7 +149,7 @@ Stable Diffusion 1.5, MIT pour CLIP), détaillée dans `docs/LICENCES.md`.
 légendent les mêmes 500 images ; on mesure le CIDEr, la mémoire GPU et le temps par image.
 **B.** Option A : les 93 photos d'entraînement reçoivent trois jeux de légendes (humaines,
 VLM 2 normal, VLM 2 4 bits) qui entraînent trois LoRA ; les 23 phrases de test, jamais
-vues, servent à générer 184 images, notées par CLIP.](figures/fig_protocole.png){width=74%}
+vues, servent à générer 184 images, notées par CLIP.](figures/fig_protocole.png){width=68%}
 
 ## 4.1 Deux VLM, trois précisions
 
@@ -179,7 +209,7 @@ Wilcoxon appariés entre conditions.
 : Tableau 1 — 500 images Flickr8k, GPU T4 de Colab. La limite imposée par le sujet est de 12 Go.
 
 ![**Figure 3** — Mémoire GPU maximale (à gauche) et qualité des légendes (CIDEr, à droite)
-selon la précision. La ligne pointillée rouge est la limite de 12 Go.](../results/memoire_score.png){width=100%}
+selon la précision. La ligne pointillée rouge est la limite de 12 Go.](../results/memoire_score.png){width=66%}
 
 **La contrainte matérielle est respectée partout** : la configuration la plus gourmande
 (VLM 1 en précision normale) utilise 7,05 Go, soit 59 % du budget de 12 Go.
@@ -211,12 +241,12 @@ plus économe (2,68 Go) et le mieux noté (0,917) : c'est le choix recommandé.
 
 ![**Figure 4** — Les deux scores CLIP des quatre conditions. À gauche, la ressemblance aux
 vraies photos progresse pour les trois LoRA ; à droite, le respect du texte reste stable
-(écarts inférieurs à 1 %).](figures/fig_lora.png){width=80%}
+(écarts inférieurs à 1 %).](figures/fig_lora.png){width=64%}
 
 ![**Figure 5** — Deux lignes sur les quatre de la grille de génération : même phrase, même
 graine, seule la LoRA change. Colonne « vraie photo » à gauche, puis les quatre conditions.
 Sans LoRA, l'image ne reprend pas le style des photos d'entraînement ; les trois LoRA s'en
-rapprochent.](figures/grille_2lignes.png){width=68%}
+rapprochent.](figures/grille_2lignes.png){width=60%}
 
 **Les trois LoRA apprennent bien le style visé.** La ressemblance aux vraies photos
 progresse de +1,65 à +2,42 points, et l'effet est visible sur la grille (figure 5) : le
@@ -252,7 +282,7 @@ en montre quatre images clés.
 même image légendée par les deux VLM en 4 bits, avec la mémoire GPU et le temps affichés ;
 (c) : le mode Score, option B non évaluée ; (d) : une image générée par Stable Diffusion
 1.5 sans LoRA. Les valeurs de mémoire affichées ici (3,85 et 4,23 Go) sont celles de la
-session de démonstration, supérieures aux maxima du tableau 1 (2,68 et 4,42 Go).](figures/fig_demo.png){width=82%}
+session de démonstration, supérieures aux maxima du tableau 1 (2,68 et 4,42 Go).](figures/fig_demo.png){width=52%}
 
 # 6. Limites et réflexion éthique {.flow}
 
