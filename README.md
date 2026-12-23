@@ -114,7 +114,7 @@ correction de Bonferroni : les autres sont des tendances.
 
 > Les figures sont versionnées dans `results/`. Les légendes image par image et les poids
 > des LoRA restent sur Google Drive (`projet7_results`) ; ils se régénèrent avec
-> `python -m src.run_captions` (legende par image) et `python -m src.train_lora` (LoRA).
+> `python -m src.run_captions` (légendes image par image) et `python -m src.train_lora` (LoRA).
 
 ## Rapport et documentation
 

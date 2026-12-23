@@ -35,7 +35,7 @@ def main(cfg_path: str) -> None:
     grouped = grouped[grouped["caption"].apply(len) == 5]
 
     subset = grouped.sample(n=cfg["n_images"], random_state=cfg["seed"]).reset_index(drop=True)
-    subset["path"] = subset["image"].apply(lambda x: os.path.join(raw_dir, "Images", x))
+    subset["path"] = subset["image"].apply(lambda x: f"{raw_dir}/Images/{x}")  # "/" : CSV identique sous Windows et Linux
     for i in range(5):
         subset[f"ref{i + 1}"] = subset["caption"].apply(lambda c, i=i: c[i])
     subset = subset.drop(columns=["caption"])

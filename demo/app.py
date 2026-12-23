@@ -36,10 +36,11 @@ _current = {"key": None, "model": None, "processor": None}  # un seul modèle en
 
 def _free() -> None:
     """Libère le modèle actuellement chargé (VLM ou Stable Diffusion)."""
-    model = _current["model"]
-    _current.update(key=None, model=None, processor=None)  # plus aucune référence...
-    if model is not None:
-        unload(model)  # ... la mémoire GPU peut donc vraiment être libérée
+    if _current["model"] is not None:
+        # Aucune variable locale ne doit garder le modèle, sinon sa mémoire GPU n'est
+        # pas rendue et le maximum affiché additionne l'ancien et le nouveau modèle.
+        _current.update(key=None, model=None, processor=None)
+        unload(None)  # vide la mémoire GPU et remet le maximum à zéro
 
 
 def get_vlm(cfg, precision):
