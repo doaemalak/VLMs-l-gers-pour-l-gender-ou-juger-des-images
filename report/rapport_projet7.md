@@ -125,7 +125,7 @@ associées chacune à cinq légendes humaines, ce qui fournit une référence po
 image. Le sujet recommande un sous-ensemble de 500 à 2 000 images : nous en tirons **500
 au hasard avec la graine 42**, identiques pour toutes les configurations — condition
 indispensable pour que la comparaison 16/8/4 bits porte sur le même contenu. Le tirage est
-refait par le script `data/download.py` ; les images ne sont jamais déposées dans Git.
+refait par le script `data/download.py` ; le jeu d'images n'est pas déposé dans Git.
 
 Chaque VLM reçoit l'image redimensionnée à la taille qu'il attend (côté long 448 px pour
 Qwen2.5-VL, 384 px pour SmolVLM), en conservant les proportions.
@@ -260,7 +260,7 @@ la consigne en apprenant le style — le risque classique du surapprentissage su
 
 **Les légendes du VLM valent presque les légendes humaines** : 0,32 point d'écart entre
 LoRA humaine (79,38) et LoRA VLM normal (79,06), très inférieur à l'écart de chacune avec
-le modèle sans LoRA. En 4 bits, la LoRA conserve l'essentiel du gain (78,62, soit 76 % du
+le modèle sans LoRA. En 4 bits, la LoRA conserve l'essentiel du gain (78,62, soit 68 % du
 gain obtenu avec des légendes humaines), avec une légère baisse.
 
 **Prudence statistique.** Chaque LoRA est comparée au modèle sans LoRA sur deux mesures,
@@ -300,9 +300,10 @@ personnes.
 
 **Personnes réelles et vie privée.** Les photos Flickr8k montrent des personnes qui n'ont
 pas consenti à servir à l'entraînement d'un générateur. Nous n'entraînons aucune LoRA sur
-des personnes et ne déposons aucune image dans Git ; quatre photos en petite taille
-figurent dans la grille de résultats, à titre d'illustration pédagogique, et sont
-mentionnées comme telles dans `docs/LICENCES.md`.
+des personnes et ne déposons pas le jeu d'images dans Git. Seules quelques photos y
+figurent, à titre d'illustration pédagogique : quatre photos de chiens dans la grille de
+résultats, et trois photos dans la vidéo de la présentation, dont deux montrent des
+personnes. Elles sont mentionnées dans `docs/LICENCES.md`.
 
 **Filtre de sécurité désactivé.** Pour l'évaluation et la démonstration, le filtre de
 sécurité de Stable Diffusion est désactivé : il remplace parfois à tort une image par un

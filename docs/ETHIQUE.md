@@ -26,8 +26,8 @@ limite les biais liés aux personnes. Ces biais restent présents dans l'onglet
 Les photos Flickr8k montrent souvent des personnes qui n'ont pas consenti à ce
 qu'on entraîne un générateur d'images sur leur visage.
 **Ce que nous avons fait :** ne garder que les images où au moins 3 légendes sur 5
-parlent d'un chien ; ne pas entraîner de LoRA sur des personnes ; ne déposer
-aucune image dans Git.
+parlent d'un chien ; ne pas entraîner de LoRA sur des personnes ; ne pas déposer
+le jeu d'images dans Git (quelques photos d'illustration, voir `docs/LICENCES.md`).
 
 ## 4. Filtre de sécurité désactivé
 
